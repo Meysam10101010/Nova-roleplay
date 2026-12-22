@@ -165,7 +165,59 @@ function showHome(){
 }
 
 showProducts("all");
+<style>
+:root {
+  --bg: #080510;
+  --card: #160d25;
+  --purple: #a020f0;
+  --neon: #c000ff;
+  --text: #ffffff;
+}
 
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+header, nav {
+  background: #10091b !important;
+  border-bottom: 1px solid var(--neon);
+  box-shadow: 0 0 18px #a020f055;
+}
+
+button, .btn {
+  background: linear-gradient(135deg, #7900c9, #c000ff) !important;
+  color: white !important;
+  border: 1px solid #d966ff !important;
+  border-radius: 10px;
+  box-shadow: 0 0 12px #a020f077;
+}
+
+button:hover, .btn:hover {
+  box-shadow: 0 0 22px #c000ff;
+}
+
+.product, .card {
+  background: var(--card) !important;
+  border: 1px solid #8e20c9 !important;
+  border-radius: 15px;
+  box-shadow: 0 0 12px #8e20c944;
+}
+
+h1, h2, h3 {
+  color: #d98aff !important;
+  text-shadow: 0 0 12px #a020f0;
+}
+
+a {
+  color: #d98aff;
+
+input, select, textarea {
+  background: #160d25 !important;
+  color: white !important;
+  border: 1px solid #a020f0 !important;
+}
+</style>
 </script>
 
 </body>
