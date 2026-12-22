@@ -2,271 +2,140 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA | فروشگاه رسمی</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA SHOP</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
+*{box-sizing:border-box}
 body{
-  background:#090610;
-  color:white;
-  font-family:Tahoma,Arial,sans-serif;
+margin:0;font-family:Tahoma;
+background:linear-gradient(135deg,#061629,#123d60);
+color:white;text-align:center
 }
-
-header{
-  background:#160d24;
-  border-bottom:1px solid #922ce0;
-  padding:18px 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
-}
-
-.logo{
-  font-size:30px;
-  font-weight:bold;
-  color:#c77dff;
-  letter-spacing:2px;
-}
-
-nav{display:flex;gap:10px;flex-wrap:wrap}
-
+header{padding:30px;background:#081d34;border-bottom:2px solid #8ce5ff}
+h1,h2{color:#a7eaff}
+nav{padding:15px;background:#102b46}
 button{
-  font-family:inherit;
-  cursor:pointer;
-  border:none;
-  border-radius:9px;
-  padding:12px 17px;
-  font-weight:bold;
-  transition:.2s;
+background:#9beaff;color:#08243a;
+border:0;border-radius:9px;padding:12px;
+margin:5px;cursor:pointer;font-weight:bold
 }
-
-nav button,.category{
-  background:#281638;
-  color:white;
+.container{max-width:1000px;margin:auto;padding:20px}
+#products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:15px
 }
-
-nav button:hover,.category:hover,.category.active{
-  background:#922ce0;
-}
-
-.hero{
-  text-align:center;
-  padding:75px 15px;
-  background:linear-gradient(135deg,#160d24,#40136b);
-}
-
-.hero h1{
-  font-size:42px;
-  color:#d9a4ff;
-  margin-bottom:15px;
-}
-
-.hero p{
-  color:#e5d5f3;
-  line-height:2;
-}
-
-main{
-  max-width:1150px;
-  margin:auto;
-  padding:35px 18px;
-}
-
-.section-title{
-  text-align:center;
-  margin-bottom:25px;
-  color:#d9a4ff;
-  font-size:25px;
-}
-
-.categories{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:30px;
-}
-
-.products{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-}
-
 .card{
-  background:#170f21;
-  border:1px solid #48235e;
-  border-radius:15px;
-  padding:23px 15px;
-  text-align:center;
-  transition:.25s;
+background:#133652;border:1px solid #65cfff;
+border-radius:15px;padding:22px
 }
-
-.card:hover{
-  border-color:#bd65ff;
-  transform:translateY(-5px);
-  box-shadow:0 0 18px #922ce055;
+.price{color:#8ffff0;font-weight:bold}
+#checkout{
+background:#102d49;border:1px solid #8ce5ff;
+border-radius:15px;padding:20px;margin-top:30px
 }
-
-.product-icon{
-  font-size:55px;
-  margin-bottom:15px;
+input{
+width:100%;padding:13px;margin:12px 0;
+background:#071b30;color:white;
+border:1px solid #8ce5ff;border-radius:8px
 }
-
-.card h3{margin-bottom:15px;font-size:18px}
-
-.price{
-  color:#d18aff;
-  font-size:19px;
-  font-weight:bold;
-  margin:15px 0;
+.hidden{display:none}
+.snow{
+position:fixed;top:-15px;color:white;
+pointer-events:none;z-index:10;
+animation:fall linear forwards
 }
-
-.view-button,.back-button{
-  background:#922ce0;
-  color:white;
-  width:100%;
-  margin-top:10px;
-}
-
-.view-button:hover,.back-button:hover{
-  background:#b65bfa;
-}
-
-.details{
-  max-width:650px;
-  margin:auto;
-  padding:30px;
-  background:#170f21;
-  border:1px solid #922ce0;
-  border-radius:16px;
-  text-align:center;
-}
-
-.details .product-icon{font-size:75px}
-
-.details h2{margin:15px 0}
-
-.details p{
-  color:#ddd;
-  line-height:2.2;
-  margin:15px 0;
-}
-
-.notice{
-  color:#b9a5c9;
-  font-size:13px;
-  margin-top:15px;
-  line-height:2;
-}
-
-footer{
-  text-align:center;
-  padding:28px 15px;
-  color:#aaa;
-  background:#120b1b;
-  border-top:1px solid #48235e;
-  margin-top:40px;
-}
-
-.hidden{display:none!important}
-
-@media(max-width:600px){
-  header{justify-content:center}
-  .hero h1{font-size:31px}
-  .details{padding:20px}
+@keyframes fall{
+to{transform:translateY(105vh);opacity:0}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">NOVA</div>
-  <nav>
-    <button onclick="showHome()">خانه</button>
-    <button onclick="showProducts('all')">فروشگاه</button>
-  </nav>
+<h1>❄ NOVA SHOP ❄</h1>
+<p>فروشگاه رسمی NOVA ROLEPLAY</p>
 </header>
 
-<section class="hero" id="hero">
-  <h1>به فروشگاه NOVA خوش آمدید</h1>
-  <p>فروش محصولات اختصاصی سرور SAMP</p>
-  <p>محصول مورد نظرت رو انتخاب کن!</p>
+<nav>
+<button onclick="show('all')">همه</button>
+<button onclick="show('money')">💰 پول بازی</button>
+<button onclick="show('gold')">💎 گلد</button>
+<button onclick="show('skin')">🎭 اسکین</button>
+<button onclick="show('vip')">👑 VIP</button>
+</nav>
+
+<main class="container">
+<h2>محصولات فروشگاه</h2>
+<div id="products"></div>
+
+<section id="checkout" class="hidden">
+<h2>ثبت سفارش</h2>
+<p id="order"></p>
+<input id="nickname" placeholder="نام کاربری بازی">
+<p id="sum"></p>
+<button onclick="pay()">ادامه سفارش</button>
 </section>
-
-<main>
-
-<section id="store">
-  <h2 class="section-title">فروشگاه محصولات</h2>
-
-  <div class="categories">
-    <button class="category active"
-      onclick="showProducts('all',this)">همه محصولات</button>
-
-    <button class="category"
-      onclick="showProducts('money',this)">پول بازی</button>
-
-    <button class="category"
-      onclick="showProducts('vip',this)">VIP</button>
-
-    <button class="category"
-      onclick="showProducts('color',this)">رنگ اختصاصی</button>
-
-    <button class="category"
-      onclick="showProducts('skin',this)">اسکین‌ها</button>
-  </div>
-
-  <div class="products" id="products"></div>
-</section>
-
-<section id="details" class="hidden"></section>
-
 </main>
 
-<footer>
-  <p>© NOVA SERVER</p>
-  <p class="notice">تمام حقوق متعلق به سرور NOVA است.</p>
-</footer>
-
 <script>
+const items=[
+{name:"۱ میلیون پول بازی",category:"money",price:20000,icon:"💰"},
+{name:"۵ میلیون پول بازی",category:"money",price:80000,icon:"💰"},
+{name:"۱۰ میلیون پول بازی",category:"money",price:130000,icon:"💰"},
+{name:"۲۰ میلیون پول بازی",category:"money",price:180000,icon:"💰"},
+{name:"گلد بازی",category:"gold",price:0,icon:"💎"},
+{name:"اسکین ویژه",category:"skin",price:180000,icon:"🎭"},
+{name:"VIP بلندمدت",category:"vip",price:80000,icon:"👑"}
+];
 
-const items = [
+let cart=null;
 
-  // پول بازی
-<button class="buy" onclick="alert('سیستم سفارش به‌زودی فعال می‌شود')">سفارش</button>
-      </div>
-      <div class="product">
-        <div class="emoji">👑</div>
-        <h3>VIP</h3>
-        <p>امکانات و مزایای ویژه</p>
-        <div class="price">قیمت: به‌زودی</div>
-        <button class="buy" onclick="alert('سیستم سفارش به‌زودی فعال می‌شود')">سفارش</button>
-      </div>
-      <div class="product">
-        <div class="emoji">🎨</div>
-        <h3>رنگ اختصاصی</h3>
-        <p>شخصی‌سازی ظاهر در بازی</p>
-        <div class="price">قیمت: به‌زودی</div>
-        <button class="buy" onclick="alert('سیستم سفارش به‌زودی فعال می‌شود')">سفارش</button>
-      </div>
-      <div class="product">
-        <div class="emoji">✨</div>
-        <h3>امکانات ویژه</h3>
-        <p>قابلیت‌های جذاب بیشتر</p>
-        <div class="price">قیمت: به‌زودی</div>
-        <button class="buy" onclick="alert('سیستم سفارش به‌زودی فعال می‌شود')">سفارش</button>
-      </div>
-    </div>
-  </section>
+function show(category){
+const box=document.getElementById("products");
+box.innerHTML="";
+items.filter(p=>category==="all"||p.category===category)
+.forEach(p=>{
+const i=items.indexOf(p);
+box.innerHTML+=
+<div class="card">
+<div style="font-size:35px">${p.icon}</div>
+<h3>${p.name}</h3>
+<p class="price">${p.price?p.price.toLocaleString("fa-IR")+" تومان":"قیمت با مدیریت"}</p>
+<button onclick="choose(${i})">خرید محصول</button>
+</div>;
+});
+document.getElementById("checkout").classList.add("hidden");
+}
 
-  <footer id="contact">
-    <p>NOVA ROLEPLAY | فروشگاه رسمی سرور</p>
-    <p>برای پشتیبانی با مدیریت سرور در ارتباط باشید.</p>
-  </footer>
+function choose(i){
+cart=items[i];
+document.getElementById("checkout").classList.remove("hidden");
+document.getElementById("order").innerText="محصول: "+cart.name;
+document.getElementById("sum").innerText=
+cart.price?"مبلغ: "+cart.price.toLocaleString("fa-IR")+" تومان":"قیمت با مدیریت";
+document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
+
+function pay(){
+const nick=document.getElementById("nickname").value.trim();
+if(!nick){alert("نام کاربری بازی را وارد کن");return;}
+if(!cart.price){alert("قیمت این محصول را از مدیریت بپرس");return;}
+alert("سفارش شما آماده است. پرداخت واقعی هنوز به درگاه بانکی متصل نشده است.");
+}
+
+setInterval(()=>{
+const s=document.createElement("span");
+s.className="snow";
+s.textContent="❄";
+s.style.left=Math.random()*100+"vw";
+s.style.fontSize=(10+Math.random()*18)+"px";
+s.style.animationDuration=(4+Math.random()*5)+"s";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),9000);
+},180);
+
+show("all");
+</script>
 </body>
 </html>
