@@ -1,208 +1,154 @@
-name:"۱ م,یلیون پول بازی"
-    category:"money",
-    price:"۲۰٬۰۰۰",
-    icon:"💵",
-    desc:"دریافت ۱ میلیون پول داخل بازی سرور NOVA."
-  },
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA | فروشگاه سرور</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial;
+ background:linear-gradient(140deg,#061629,#123d60,#061629);
+ color:white;
+ text-align:center;
+}
+header{
+ padding:30px 12px;
+ background:#081d34;
+ border-bottom:2px solid #8ce5ff;
+}
+header h1{color:#a7eaff;font-size:32px}
+nav{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:10px;padding:15px;background:#102b46;
+}
+nav button{
+ background:#1c4969;color:white;
+ border:1px solid #83dfff;
+}
+.container{max-width:1000px;margin:auto;padding:20px}
+h2{color:#a7eaff;margin-top:35px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;
+}
+.card{
+ background:rgba(19,54,82,.95);
+ border:1px solid #65cfff;
+ border-radius:15px;
+ padding:22px 12px;
+}
+.card h3{color:#a7eaff}
+.price{color:#8ffff0;font-weight:bold}
+button{
+ padding:11px 20px;
+ border:0;border-radius:8px;
+ background:linear-gradient(120deg,#fff,#8ce5ff);
+ color:#08243a;font-weight:bold;
+ cursor:pointer;
+}
+button:hover{opacity:.8}
+.hidden{display:none}
+#checkout{
+ background:#102d49;
+ border:1px solid #8ce5ff;
+ border-radius:15px;
+ padding:20px;
+ margin-top:30px;
+}
+input{
+ display:block;width:100%;
+ padding:13px;margin:12px 0;
+ border:1px solid #8ce5ff;
+ border-radius:8px;
+ background:#071b30;color:white;
+}
+.snow{
+ position:fixed;top:-15px;
+ color:white;pointer-events:none;
+ animation:fall linear forwards;
+ z-index:10;
+}
+@keyframes fall{
+ to{transform:translateY(105vh);opacity:0}
+}
+</style>
+</head>
+<body>
 
-  {
-    name:"۵ میلیون پول بازی",
-    category:"money",
-    price:"۸۰٬۰۰۰",
-    icon:"💰",
-    desc:"دریافت ۵ میلیون پول داخل بازی سرور NOVA."
-  },
+<header>
+<h1>❄ NOVA SHOP ❄</h1>
+<p>فروشگاه رسمی سرور NOVA ROLEPLAY</p>
+</header>
 
-  {
-    name:"۱۰ میلیون پول بازی",
-    category:"money",
-    price:"۱۳۰٬۰۰۰",
-    icon:"💎",
-    desc:"دریافت ۱۰ میلیون پول داخل بازی سرور NOVA."
-  },
+<nav>
+<button onclick="show('all')">همه محصولات</button>
+<button onclick="show('money')">💰 پول بازی</button>
+<button onclick="show('gold')">💎 گلد</button>
+<button onclick="show('skin')">🎭 اسکین</button>
+<button onclick="show('vip')">👑 VIP</button>
+</nav>
 
-  {
-    name:"۲۰ میلیون پول بازی",
-    category:"money",
-    price:"۱۹۰٬۰۰۰",
-    icon:"💸",
-    desc:"دریافت ۲۰ میلیون پول داخل بازی سرور NOVA."
-  },
+<main class="container">
+<h2>فروشگاه محصولات NOVA</h2>
+<div class="products" id="products"></div>
 
-  // VIP
+<section id="checkout" class="hidden">
+<h2>🛒 ثبت سفارش</h2>
+<div id="order"></div>
+<input id="nickname" placeholder="نام کاربری داخل بازی (Nickname)">
+<p id="sum"></p>
+<button onclick="pay()">ادامه و پرداخت</button>
+<p style="font-size:12px;color:#b8dff2">
+پرداخت نهایی باید از طریق درگاه بانکی معتبر انجام شود.
+</p>
+</section>
+</main>
 
-  {
-    name:"اشتراک VIP",
-    category:"vip",
-    price:"۱۸۰٬۰۰۰",
-    icon:"👑",
-    desc:"خرید اشتراک VIP سرور NOVA."
-  },
+<footer style="padding:30px;color:#a7eaff">
+NOVA ROLEPLAY © 2026
+</footer>
 
-  // رنگ اختصاصی
-
-  {
-    name:"تمام رنگ‌های اختصاصی",
-    category:"color",
-    price:"۱۰۰٬۰۰۰",
-    icon:"🎨",
-    desc:"انتخاب رنگ اختصاصی از رنگ‌های پشتیبانی‌شده سرور."
-  },
-
-  // اسکین‌ها
-
-  {
-    name:"اسکین CJ",
-    category:"skin",
-    price:"۱۵۰٬۰۰۰",
-    icon:"🧍",
-    desc:"خرید اسکین CJ برای سرور NOVA."
-  },
-
-  {
-    name:"اسکین Grove Street",
-    category:"skin",
-    price:"۱۳۰٬۰۰۰",
-    icon:"🟢",
-    desc:"خرید اسکین‌های دسته Grove Street."
-  },
-
-  {
-    name:"اسکین Ballas",
-    category:"skin",
-    price:"۱۳۰٬۰۰۰",
-    icon:"🟣",
-    desc:"خرید اسکین‌های دسته Ballas."
-  },
-
-  {
-    name:"اسکین Vagos",
-    category:"skin",
-    price:"۱۳۰٬۰۰۰",
-    icon:"🟡",
-    desc:"خرید اسکین‌های دسته Vagos."
-  }
-
+<script>
+const items=[
+{name:"۱ میلیون پول بازی",category:"money",price:20000,icon:"💰"},
+{name:"۵ میلیون پول بازی",category:"money",price:80000,icon:"💰"},
+{name:"۱۰ میلیون پول بازی",category:"money",price:130000,icon:"💰"},
+{name:"۲۰ میلیون پول بازی",category:"money",price:180000,icon:"💰"},
+{name:"Gold",category:"gold",price:0,icon:"💎"},
+{name:"اسکین ویژه",category:"skin",price:180000,icon:"🎭"},
+{name:"VIP بلندمدت",category:"vip",price:80000,icon:"👑"},
+{name:"Premium Cash - ۱۰ میلیون",category:"vip",price:130000,icon:"⭐"}
 ];
 
-const products=document.getElementById("products");
-const store=document.getElementById("store");
-const details=document.getElementById("details");
-const hero=document.getElementById("hero");
+let cart=null;
 
-function showProducts(category="all",btn=null){
-
-  store.classList.remove("hidden");
-  details.classList.add("hidden");
-  hero.classList.remove("hidden");
-
-  document.querySelectorAll(".category").forEach(button=>{
-    button.classList.remove("active");
-  });
-
-  if(btn){
-    btn.classList.add("active");
-  }else if(category==="all"){
-    document.querySelector(".category").classList.add("active");
-  }
-
-  products.innerHTML="";
-
-  items.forEach((item,index)=>{
-
-    if(category!=="all" && item.category!==category){
-      return;
-    }
-
-    products.innerHTML+=
-      <div class="card">
-        <div class="product-icon">${item.icon}</div>
-        <h3>${item.name}</h3>
-        <div class="price">${item.price} تومان</div>
-        <button class="view-button"
-          onclick="openProduct(${index})">
-          مشاهده محصول
-        </button>
-      </div>
-    ;
-  });
-
-  window.scrollTo({top:0,behavior:"smooth"});
+function show(category){
+ const box=document.getElementById("products");
+ box.innerHTML="";
+ items.filter(p=>category==="all"||p.category===category)
+ .forEach(p=>{
+ const i=items.indexOf(p);
+ box.innerHTML+=
+ <div class="card">
+ <div style="font-size:35px">${p.icon}</div>
+ <h3>${p.name}</h3>
+ <p class="price">${p.price?
+ p.price.toLocaleString("fa-IR")+" تومان":"قیمت با مدیریت"}</p>
+ <button onclick="choose(${i})">خرید محصول</button>
+ </div>;
+ });
+ document.getElementById("checkout").classList.add("hidden");
 }
 
-function openProduct(index){
-
-  const item=items[index];
-
-  store.classList.add("hidden");
-  hero.classList.add("hidden");
-  details.classList.remove("hidden");
-
-  details.innerHTML=
-    <div class="details">
-      <div class="product-icon">${item.icon}</div>
-      <h2>${item.name}</h2>
-      <p>${item.desc}</p>
-      <div class="price">
-        قیمت: ${item.price} تومان
-      </div>
-      <button class="back-button"
-        onclick="showProducts('all')">
-        بازگشت به فروشگاه
-      </button>
-      <p class="notice">
-        خرید آنلاین در آینده فعال خواهد شد.
-      </p>
-    </div>
-  ;
-
-  window.scrollTo({top:0,behavior:"smooth"});
+function choose(i){
+ cart=items[i];
+ document.getElementById("checkout").classList.remove("hidden");
+ document.getElementById("order").innerText="محصول انتخابی: "+cart.name;
+ document.getElementById("sum").innerText=
+ cart.price? "مبلغ: "+cart.price.toLocaleString("fa-IR")+" تومان":
+ "برای دریافت قیمت با مدیریت تماس بگیرید.";
+ document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
 }
-
-function showHome(){
-  showProducts("all");
-}
-
-showProducts("all");
-<style>
-:root {
-  --bg: #080510;
-  --card: #160d25;
-  --purple: #a020f0;
-  --neon: #c000ff;
-  --text: #ffffff;
-}
-
-body {
-  background: var(--bg) !important;
-  color: var(--text) !important;
-}
-
-header, nav {
-  background: #10091b !important;
-  border-bottom: 1px solid var(--neon);
-  box-shadow: 0 0 18px #a020f055;
-}
-
-button, .btn {
-  background: linear-gradient(135deg, #7900c9, #c000ff) !important;
-  color: white !important;
-  border: 1px solid #d966ff !important;
-  border-radius: 10px;
-  box-shadow: 0 0 12px #a020f077;
-}
-
-button:hover, .btn:hover {
-  box-shadow: 0 0 22px #c000ff;
-}
-
-.product, .card {
-  background: var(--card) !important;
-  border: 1px solid #8e20c9 !important;
-  border-radius: 15px;
-  box-shadow: 0 0 12px #8e20c944;
-}
-
-h1, h2, h3 {
-  color: #d98aff !important;
-  text-shadow:
