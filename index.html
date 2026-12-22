@@ -3,76 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVA | فروشگاه سرور</title>
+<title>NOVA SHOP</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Tahoma,Arial;
- background:linear-gradient(140deg,#061629,#123d60,#061629);
- color:white;
- text-align:center;
+margin:0;
+font-family:Tahoma;
+background:linear-gradient(135deg,#061629,#123d60,#061629);
+color:white;text-align:center
 }
 header{
- padding:30px 12px;
- background:#081d34;
- border-bottom:2px solid #8ce5ff;
+padding:30px;
+background:#081d34;
+border-bottom:2px solid #8ce5ff
 }
-header h1{color:#a7eaff;font-size:32px}
-nav{
- display:flex;justify-content:center;flex-wrap:wrap;
- gap:10px;padding:15px;background:#102b46;
-}
-nav button{
- background:#1c4969;color:white;
- border:1px solid #83dfff;
+h1,h2,h3{color:#a7eaff}
+nav{padding:15px;background:#102b46}
+button{
+background:linear-gradient(120deg,#fff,#8ce5ff);
+color:#08243a;border:0;border-radius:9px;
+padding:12px;margin:5px;cursor:pointer;font-weight:bold
 }
 .container{max-width:1000px;margin:auto;padding:20px}
-h2{color:#a7eaff;margin-top:35px}
 .products{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:15px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:15px
 }
 .card{
- background:rgba(19,54,82,.95);
- border:1px solid #65cfff;
- border-radius:15px;
- padding:22px 12px;
+background:#133652;
+border:1px solid #65cfff;
+border-radius:15px;padding:22px
 }
-.card h3{color:#a7eaff}
 .price{color:#8ffff0;font-weight:bold}
-button{
- padding:11px 20px;
- border:0;border-radius:8px;
- background:linear-gradient(120deg,#fff,#8ce5ff);
- color:#08243a;font-weight:bold;
- cursor:pointer;
-}
-button:hover{opacity:.8}
-.hidden{display:none}
 #checkout{
- background:#102d49;
- border:1px solid #8ce5ff;
- border-radius:15px;
- padding:20px;
- margin-top:30px;
+background:#102d49;border:1px solid #8ce5ff;
+border-radius:15px;padding:20px;margin-top:30px
 }
 input{
- display:block;width:100%;
- padding:13px;margin:12px 0;
- border:1px solid #8ce5ff;
- border-radius:8px;
- background:#071b30;color:white;
+width:100%;padding:13px;margin:12px 0;
+background:#071b30;color:white;
+border:1px solid #8ce5ff;border-radius:8px
 }
+.hidden{display:none}
 .snow{
- position:fixed;top:-15px;
- color:white;pointer-events:none;
- animation:fall linear forwards;
- z-index:10;
+position:fixed;top:-15px;color:white;
+pointer-events:none;z-index:10;
+animation:fall linear forwards
 }
 @keyframes fall{
- to{transform:translateY(105vh);opacity:0}
+to{transform:translateY(105vh);opacity:0}
 }
 </style>
 </head>
@@ -84,7 +64,7 @@ input{
 </header>
 
 <nav>
-<button onclick="show('all')">همه محصولات</button>
+<button onclick="show('all')">همه</button>
 <button onclick="show('money')">💰 پول بازی</button>
 <button onclick="show('gold')">💎 گلد</button>
 <button onclick="show('skin')">🎭 اسکین</button>
@@ -92,18 +72,15 @@ input{
 </nav>
 
 <main class="container">
-<h2>فروشگاه محصولات NOVA</h2>
+<h2>فروشگاه محصولات</h2>
 <div class="products" id="products"></div>
 
 <section id="checkout" class="hidden">
-<h2>🛒 ثبت سفارش</h2>
+<h2>ثبت سفارش</h2>
 <div id="order"></div>
-<input id="nickname" placeholder="نام کاربری داخل بازی (Nickname)">
+<input id="nickname" placeholder="نام کاربری بازی">
 <p id="sum"></p>
-<button onclick="pay()">ادامه و پرداخت</button>
-<p style="font-size:12px;color:#b8dff2">
-پرداخت نهایی باید از طریق درگاه بانکی معتبر انجام شود.
-</p>
+<button onclick="pay()">ادامه سفارش</button>
 </section>
 </main>
 
@@ -117,7 +94,7 @@ const items=[
 {name:"۵ میلیون پول بازی",category:"money",price:80000,icon:"💰"},
 {name:"۱۰ میلیون پول بازی",category:"money",price:130000,icon:"💰"},
 {name:"۲۰ میلیون پول بازی",category:"money",price:180000,icon:"💰"},
-{name:"Gold",category:"gold",price:0,icon:"💎"},
+{name:"گلد بازی",category:"gold",price:0,icon:"💎"},
 {name:"اسکین ویژه",category:"skin",price:180000,icon:"🎭"},
 {name:"VIP بلندمدت",category:"vip",price:80000,icon:"👑"},
 {name:"Premium Cash - ۱۰ میلیون",category:"vip",price:130000,icon:"⭐"}
@@ -126,29 +103,45 @@ const items=[
 let cart=null;
 
 function show(category){
- const box=document.getElementById("products");
- box.innerHTML="";
- items.filter(p=>category==="all"||p.category===category)
- .forEach(p=>{
- const i=items.indexOf(p);
- box.innerHTML+=
- <div class="card">
- <div style="font-size:35px">${p.icon}</div>
- <h3>${p.name}</h3>
- <p class="price">${p.price?
- p.price.toLocaleString("fa-IR")+" تومان":"قیمت با مدیریت"}</p>
- <button onclick="choose(${i})">خرید محصول</button>
- </div>;
- });
- document.getElementById("checkout").classList.add("hidden");
+const box=document.getElementById("products");
+box.innerHTML="";
+items.filter(p=>category==="all"||p.category===category)
+.forEach(p=>{
+const i=items.indexOf(p);
+box.innerHTML+=
+<div class="card">
+<div style="font-size:35px">${p.icon}</div>
+<h3>${p.name}</h3>
+<p class="price">${p.price?p.price.toLocaleString("fa-IR")+" تومان":"قیمت با مدیریت"}</p>
+<button onclick="choose(${i})">خرید محصول</button>
+</div>;
+});
+document.getElementById("checkout").classList.add("hidden");
 }
 
 function choose(i){
- cart=items[i];
- document.getElementById("checkout").classList.remove("hidden");
- document.getElementById("order").innerText="محصول انتخابی: "+cart.name;
- document.getElementById("sum").innerText=
- cart.price? "مبلغ: "+cart.price.toLocaleString("fa-IR")+" تومان":
- "برای دریافت قیمت با مدیریت تماس بگیرید.";
- document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+cart=items[i];
+document.getElementById("checkout").classList.remove("hidden");
+document.getElementById("order").innerText="محصول: "+cart.name;
+document.getElementById("sum").innerText=
+cart.price?"مبلغ: "+cart.price.toLocaleString("fa-IR")+" تومان":"قیمت با مدیریت";
+document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
 }
+
+function pay(){
+const nick=document.getElementById("nickname").value.trim();
+if(!nick){alert("نام کاربری را وارد کنید");return;}
+if(!cart.price){alert("برای قیمت با مدیریت تماس بگیرید");return;}
+alert("سفارش آماده ثبت است. برای پرداخت واقعی باید درگاه بانکی متصل شود.");
+}
+
+setInterval(()=>{
+const s=document.createElement("span");
+s.className="snow";
+s.textContent="❄";
+s.style.left=Math.random()*100+"vw";
+s.style.fontSize=(10+Math.random()*18)+"px";
+s.style.animationDuration=(4+Math.random()*5)+"s";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),9000);
+},180);
