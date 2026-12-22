@@ -1,459 +1,172 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA | فروشگاه سمپ</title>
-<style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Tahoma,Arial,sans-serif;
-background:#090711;
-color:white;
-}
-header{
-background:#120b20;
-padding:22px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:2px solid #a855f7;
-}
-.logo{
-font-size:30px;
-font-weight:bold;
-color:#c084fc;
-text-shadow:0 0 15px #a855f7;
-}
-nav a{
-color:white;
-text-decoration:none;
-margin:10px;
-}
-.hero{
-text-align:center;
-padding:90px 15px;
-background:radial-gradient(circle,#411078,#090711 70%);
-}
-.hero h1{
-font-size:48px;
-color:#d8b4fe;
-text-shadow:0 0 20px #a855f7;
-}
-button{
-background:#9333ea;
-color:white;
-border:0;
-padding:13px 24px;
-border-radius:9px;
-cursor:pointer;
-font-weight:bold;
-}
-.section{padding:40px 8%}
-.section h2{
-color:#c084fc;
-text-align:center;
-margin-bottom:30px;
-}
-.products{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:22px;
-}
-.product{
-background:#171022;
-border:1px solid #9333ea;
-border-radius:15px;
-padding:25px;
-text-align:center;
-box-shadow:0 0 15px #9333ea33;
-}
-.product h3{color:#d8b4fe}
-.price{color:#c084fc;font-size:20px}
-footer{
-text-align:center;
-padding:25px;
-background:#120b20;
-color:#aaa;
-}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">NOVA</div>
-<nav>
-<a href="#home">خانه</a>
-<a href="#shop">فروشگاه</a>
-<a href="#contact">پشتیبانی</a>
-</nav>
-</header>
+{
+    name:"۱ میلیون پول بازی",
+    category:"money",
+    price:"۲۰٬۰۰۰",
+    icon:"💵",
+    desc:"دریافت ۱ میلیون پول داخل بازی سرور NOVA."
+  },
 
-<section class="hero" id="home">
-<h1>NOVA SAMP</h1>
-<p>فروشگاه رسمی سرور نوا</p>
-<p>به دنیای حرفه‌ای سمپ خوش آمدید!</p>
-<a href="#shop"><button>مشاهده محصولات</button></a>
-</section>
+  {
+    name:"۵ میلیون پول بازی",
+    category:"money",
+    price:"۸۰٬۰۰۰",
+    icon:"💰",
+    desc:"دریافت ۵ میلیون پول داخل بازی سرور NOVA."
+  },
 
-<section class="section" id="shop">
-<h2>فروشگاه NOVA</h2>
-<div class="products">
-<div class="product">
-<h3>💰 پول داخل بازی</h3>
-<p>افزایش موجودی حساب</p>
-<p class="price">قیمت: به‌زودی</p>
-<button onclick="order('پول')">ثبت درخواست</button>
-</div>
-<div class="product">
-<h3>🥇 طلا</h3>
-<p>طلای ویژه سرور</p>
-<p class="price">قیمت: به‌زودی</p>
-<button onclick="order('طلا')">ثبت درخواست</button>
-</div>
-<div class="product">
-<h3>🚗 ماشین</h3>
-<p>ماشین‌های ویژه</p>
-<p class="price">قیمت: به‌زودی</p>
-<button onclick="order('ماشین')">ثبت درخواست</button>
-</div>
-<div class="product">
-<h3>👑 VIP</h3>
-<p>امکانات ویژه</p>
-<p class="price">قیمت: به‌زودی</p>
-<button onclick="order('VIP')">ثبت درخواست</button>
-</div>
-<div class="product">
-<h3>🎨 رنگ اختصاصی</h3>
-<p>رنگ دلخواه داخل بازی</p>
-<p class="price">قیمت: به‌زودی</p>
-<button onclick="order('رنگ')">ثبت درخواست</button>
-</div>
-<p>امکانات بیشتر برای حساب شما</p>
-<p class="price">قیمت: به‌زودی</p>
-<button onclick="order('امکانات ویژه')">ثبت درخواست</button>
-</div>
-</div>
-</section>
+  {
+    name:"۱۰ میلیون پول بازی",
+    category:"money",
+    price:"۱۳۰٬۰۰۰",
+    icon:"💎",
+    desc:"دریافت ۱۰ میلیون پول داخل بازی سرور NOVA."
+  },
 
-<section class="section" id="contact">
-<h2>پشتیبانی NOVA</h2>
-<p style="text-align:center">پشتیبانی فروشگاه به‌زودی فعال می‌شود.</p>
-</section>
+  {
+    name:"۲۰ میلیون پول بازی",
+    category:"money",
+    price:"۱۹۰٬۰۰۰",
+    icon:"💸",
+    desc:"دریافت ۲۰ میلیون پول داخل بازی سرور NOVA."
+  },
 
-<footer>© 2026 NOVA SAMP</footer>
+  // VIP
 
-<script>
-function order(product){
-alert("درخواست "+product+" هنوز به سیستم سفارش متصل نشده است.");
+  {
+    name:"اشتراک VIP",
+    category:"vip",
+    price:"۱۸۰٬۰۰۰",
+    icon:"👑",
+    desc:"خرید اشتراک VIP سرور NOVA."
+  },
+
+  // رنگ اختصاصی
+
+  {
+    name:"تمام رنگ‌های اختصاصی",
+    category:"color",
+    price:"۱۰۰٬۰۰۰",
+    icon:"🎨",
+    desc:"انتخاب رنگ اختصاصی از رنگ‌های پشتیبانی‌شده سرور."
+  },
+
+  // اسکین‌ها
+
+  {
+    name:"اسکین CJ",
+    category:"skin",
+    price:"۱۵۰٬۰۰۰",
+    icon:"🧍",
+    desc:"خرید اسکین CJ برای سرور NOVA."
+  },
+
+  {
+    name:"اسکین Grove Street",
+    category:"skin",
+    price:"۱۳۰٬۰۰۰",
+    icon:"🟢",
+    desc:"خرید اسکین‌های دسته Grove Street."
+  },
+
+  {
+    name:"اسکین Ballas",
+    category:"skin",
+    price:"۱۳۰٬۰۰۰",
+    icon:"🟣",
+    desc:"خرید اسکین‌های دسته Ballas."
+  },
+
+  {
+    name:"اسکین Vagos",
+    category:"skin",
+    price:"۱۳۰٬۰۰۰",
+    icon:"🟡",
+    desc:"خرید اسکین‌های دسته Vagos."
+  }
+
+];
+
+const products=document.getElementById("products");
+const store=document.getElementById("store");
+const details=document.getElementById("details");
+const hero=document.getElementById("hero");
+
+function showProducts(category="all",btn=null){
+
+  store.classList.remove("hidden");
+  details.classList.add("hidden");
+  hero.classList.remove("hidden");
+
+  document.querySelectorAll(".category").forEach(button=>{
+    button.classList.remove("active");
+  });
+
+  if(btn){
+    btn.classList.add("active");
+  }else if(category==="all"){
+    document.querySelector(".category").classList.add("active");
+  }
+
+  products.innerHTML="";
+
+  items.forEach((item,index)=>{
+
+    if(category!=="all" && item.category!==category){
+      return;
+    }
+
+    products.innerHTML+=
+      <div class="card">
+        <div class="product-icon">${item.icon}</div>
+        <h3>${item.name}</h3>
+        <div class="price">${item.price} تومان</div>
+        <button class="view-button"
+          onclick="openProduct(${index})">
+          مشاهده محصول
+        </button>
+      </div>
+    ;
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
+
+function openProduct(index){
+
+  const item=items[index];
+
+  store.classList.add("hidden");
+  hero.classList.add("hidden");
+  details.classList.remove("hidden");
+
+  details.innerHTML=
+    <div class="details">
+      <div class="product-icon">${item.icon}</div>
+      <h2>${item.name}</h2>
+      <p>${item.desc}</p>
+      <div class="price">
+        قیمت: ${item.price} تومان
+      </div>
+      <button class="back-button"
+        onclick="showProducts('all')">
+        بازگشت به فروشگاه
+      </button>
+      <p class="notice">
+        خرید آنلاین در آینده فعال خواهد شد.
+      </p>
+    </div>
+  ;
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showHome(){
+  showProducts("all");
+}
+
+showProducts("all");
+
 </script>
+
 </body>
 </html>
-<section class="section" id="order">
-  <h2>ثبت سفارش NOVA</h2>
-  <div class="product">
-    <form onsubmit="event.preventDefault(); alert('این فرم هنوز به سیستم ثبت سفارش متصل نیست.');">
-      <p>نام کاربری داخل بازی:</p>
-      <input type="text" placeholder="نام داخل SAMP" required>
-
-      <p>انتخاب محصول:</p>
-      <select required>
-        <option value="">انتخاب کن</option>
-        <option>پول داخل بازی</option>
-        <option>طلا</option>
-        <option>ماشین</option>
-        <option>VIP</option>
-        <option>رنگ اختصاصی</option>
-      </select>
-
-      <p>توضیحات:</p>
-      <textarea placeholder="توضیحات سفارش"></textarea>
-
-      <br><br>
-      <button type="submit">ثبت سفارش</button>
-    </form>
-  </div>
-<section class="section" id="order">
-  <h2>ثبت سفارش NOVA</h2>
-  <div class="product">
-    <form onsubmit="event.preventDefault(); alert('این فرم هنوز به سیستم ثبت سفارش متصل نیست.');">
-      <p>نام کاربری داخل بازی:</p>
-      <input type="text" placeholder="نام داخل SAMP" required>
-
-      <p>انتخاب محصول:</p>
-      <select required>
-        <option value="">انتخاب کن</option>
-        <option>پول داخل بازی</option>
-        <option>طلا</option>
-        <option>ماشین</option>
-        <option>VIP</option>
-        <option>رنگ اختصاصی</option>
-      </select>
-
-      <p>توضیحات:</p>
-      <textarea placeholder="توضیحات سفارش"></textarea>
-
-      <br><br>
-      <button type="submit">ثبت سفارش</button>
-    </form>
-  </div>
-<section class="section" id="order">
-  <h2>ثبت سفارش NOVA</h2>
-  <div class="product">
-    <form onsubmit="event.preventDefault(); alert('این فرم هنوز به سیستم ثبت سفارش متصل نیست.');">
-      <p>نام کاربری داخل بازی:</p>
-      <input type="text" placeholder="نام داخل SAMP" required>
-
-      <p>انتخاب محصول:</p>
-      <select required>
-        <option value="">انتخاب کن</option>
-        <option>پول داخل بازی</option>
-        <option>طلا</option>
-        <option>ماشین</option>
-        <option>VIP</option>
-        <option>رنگ اختصاصی</option>
-      </select>
-
-      <p>توضیحات:</p>
-      <textarea placeholder="توضیحات سفارش"></textarea>
-
-      <br><br>
-      <button type="submit">ثبت سفارش</button>
-    </form>
-  </div>
-<section class="section" id="order">
-  <h2>ثبت سفارش NOVA</h2>
-  <div class="product">
-    <form onsubmit="event.preventDefault(); alert('این فرم هنوز به سیستم ثبت سفارش متصل نیست.');">
-      <p>نام کاربری داخل بازی:</p>
-      <input type="text" placeholder="نام داخل SAMP" required>
-
-      <p>انتخاب محصول:</p>
-      <select required>
-        <option value="">انتخاب کن</option>
-        <option>پول داخل بازی</option>
-        <option>طلا</option>
-        <option>ماشین</option>
-        <option>VIP</option>
-        <option>رنگ اختصاصی</option>
-      </select>
-
-      <p>توضیحات:</p>
-      <textarea placeholder="توضیحات سفارش"></textarea>
-
-      <br><br>
-      <button type="submit">ثبت سفارش</button>
-    </form>
-  <section class="section" id="order">
-  <h2>ثبت سفارش NOVA</h2>
-  <div class="product">
-    <form onsubmit="event.preventDefault(); alert('این فرم هنوز به سیستم ثبت سفارش متصل نیست.');">
-      <p>نام کاربری داخل بازی:</p>
-      <input type="text" placeholder="نام داخل SAMP" required>
-
-      <p>انتخاب محصول:</p>
-      <select required>
-        <option value="">انتخاب کن</option>
-        <option>پول داخل بازی</option>
-        <option>طلا</option>
-        <option>ماشین</option>
-        <option>VIP</option>
-        <option>رنگ اختصاصی</option>
-      </select>
-
-      <p>توضیحات:</p>
-      <textarea placeholder="توضیحات سفارش"></textarea>
-
-      <br><br>
-      <button type="submit">ثبت سفارش</button>
-    </form>
-  </div>
-<section class="section" id="order">
-  <h2>ثبت سفارش NOVA</h2>
-  <div class="product">
-    <form onsubmit="event.preventDefault(); alert('این فرم هنوز به سیستم ثبت سفارش متصل نیست.');">
-      <p>نام کاربری داخل بازی:</p>
-      <input type="text" placeholder="نام داخل SAMP" required>
-
-      <p>انتخاب محصول:</p>
-      <select required>
-        <option value="">انتخاب کن</option>
-        <option>پول داخل بازی</option>
-        <option>طلا</option>
-        <option>ماشین</option>
-        <option>VIP</option>
-        <option>رنگ اختصاصی</option>
-      </select>
-
-      <p>توضیحات:</p>
-      <textarea placeholder="توضیحات سفارش"></textarea>
-
-      <br><br>
-      <button type="submit">ثبت سفارش</button>
-    </form>
-  </div>
-</section>
-</html>
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVA SAMP | فروشگاه</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#090711;color:white;font-family:Tahoma,Arial}
-header{background:#160d25;padding:22px;text-align:center;border-bottom:2px solid #a855f7}
-.logo{font-size:34px;font-weight:bold;color:#c084fc;text-shadow:0 0 15px #a855f7}
-nav{margin-top:15px}
-nav a{color:white;text-decoration:none;margin:12px}
-.hero{text-align:center;padding:75px 15px;background:radial-gradient(circle,#451078,#090711 70%)}
-.hero h1{font-size:45px;color:#d8b4fe;text-shadow:0 0 20px #a855f7}
-button{background:#9333ea;color:white;border:0;padding:13px 22px;border-radius:9px;cursor:pointer}
-.section{padding:35px 7%}
-h2{text-align:center;color:#c084fc}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-.product{background:#191126;border:1px solid #9333ea;border-radius:14px;padding:22px;text-align:center}
-.product h3{color:#d8b4fe}
-.price{color:#c084fc}
-form{max-width:500px;margin:auto;background:#191126;padding:25px;border:1px solid #9333ea;border-radius:14px}
-input,select,textarea{width:100%;padding:13px;margin:8px 0 18px;background:#0d0915;color:white;border:1px solid #9333ea;border-radius:8px}
-label{display:block;color:#d8b4fe}
-footer{text-align:center;padding:25px;background:#160d25;color:#aaa}
-</style>
-</head>
-<body>
-
-<header>
-<div class="logo">NOVA SAMP</div>
-<nav>
-<a href="#home">خانه</a>
-<a href="#shop">فروشگاه</a>
-<a href="#order">ثبت سفارش</a>
-</nav>
-</header>
-
-<section class="hero" id="home">
-<h1>به NOVA خوش آمدید</h1>
-<p>فروشگاه رسمی سرور NOVA SAMP</p>
-<a href="#shop"><button>مشاهده محصولات</button></a>
-</section>
-
-<section class="section" id="shop">
-<h2>فروشگاه NOVA</h2>
-<div class="products">
-<div class="product"><h3>💰 پول بازی</h3><p>افزایش موجودی</p><p class="price">قیمت: به‌زودی</p></div
-
-<div class="product"><h3>👑 VIP</h3><p>امکانات ویژه</p><p class="price">قیمت: به‌زودی</p></div>
-<div class="product"><h3>🎨 رنگ</h3><p>رنگ اختصاصی</p><p class="price">قیمت: به‌زودی</p></div>
-</div>
-</section
-
-<section class="section" id="order">
-<h2>ثبت سفارش NOVA</h2>
-<form onsubmit="event.preventDefault();alert('این فرم هنوز به سیستم ثبت سفارش متصل نیست.');">
-<label>نام کاربری داخل بازی</label>
-<input type="text" placeholder="نام داخل SAMP" required>
-<label>انتخاب محصول</label>
-<select required>
-<option value="">محصول را انتخاب کن</option>
-<option>پول داخل بازی</option>
-<option>طلا</option>
-<option>ماشین</option>
-<option>VIP</option>
-<option>رنگ اختصاصی</option>
-<option>امکانات ویژه</option>
-</select>
-<label>توضیحات سفارش</label>
-<textarea rows="4" placeholder="توضیحات دلخواه"></textarea>
-<button type="submit">ثبت درخواست</button>
-</form>
-</section>
-
-<footer>© 2026 NOVA SAMP</footer>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVA SAMP | فروشگاه</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#090711;color:white;font-family:Tahoma,Arial}
-header{background:#160d25;padding:22px;text-align:center;border-bottom:2px solid #a855f7}
-.logo{font-size:34px;font-weight:bold;color:#c084fc;text-shadow:0 0 15px #a855f7}
-nav{margin-top:15px}
-nav a{color:white;text-decoration:none;margin:12px}
-.hero{text-align:center;padding:75px 15px;background:radial-gradient(circle,#451078,#090711 70%)}
-.hero h1{font-size:45px;color:#d8b4fe;text-shadow:0 0 20px #a855f7}
-button{background:#9333ea;color:white;border:0;padding:13px 22px;border-radius:9px;cursor:pointer}
-.section{padding:35px 7%}
-h2{text-align:center;color:#c084fc}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-.product{background:#191126;border:1px solid #9333ea;border-radius:14px;padding:22px;text-align:center}
-.product h3{color:#d8b4fe}
-.price{color:#c084fc}
-form{max-width:500px;margin:auto;background:#191126;padding:25px;border:1px solid #9333ea;border-radius:14px}
-input,select,textarea{width:100%;padding:13px;margin:8px 0 18px;background:#0d0915;color:white;border:1px solid #9333ea;border-radius:8px}
-label{display:block;color:#d8b4fe}
-footer{text-align:center;padding:25px;background:#160d25;color:#aaa}
-</style>
-</head>
-<body>
-
-<header>
-<div class="logo">NOVA SAMP</div>
-<nav>
-<a href="#home">خانه</a>
-<a href="#shop">فروشگاه</a>
-<a href="#order">ثبت سفارش</a>
-</nav>
-</header>
-
-<section class="hero" id="home">
-<h1>به NOVA خوش آمدید</h1>
-<p>فروشگاه رسمی سرور NOVA SAMP</p>
-<a href="#shop"><button>مشاهده محصولات</button></a>
-</section>
-
-<section class="section" id="shop">
-<h2>فروشگاه NOVA</h2>
-<div class="products">
-<div class="product"><h3>💰 پول بازی</h3><p>افزایش موجودی</p><p class="price">قیمت: به‌زودی</p></div>
-<div class="product"><h3>🥇 طلا</h3><p>طلای ویژه</p><p class="price">قیمت: به‌زودی</p></div>
-<div class="product"><h3>🚗 ماشین</h3><p>ماشین اختصاصی</p><p class="price">قیمت: به‌زودی</p></div>
-<div class="product"><h3>👑 VIP</h3><p>امکانات ویژه</p><p class="price">قیمت: به‌زودی</p></div>
-<div class="product"><h3>🎨 رنگ</h3><p>رنگ اختصاصی</p><p class="price">قیمت: به‌زودی</p></div>
-<div class="product"><h3>⚡ امکانات</h3><p>ویژگی‌های ویژه</p><p class="price">قیمت: به‌زودی</p></div>
-</div>
-</section>
-
-<section class="section" id="order">
-<h2>ثبت سفارش NOVA</h2>
-<form onsubmit="event.preventDefault();alert('این فرم هنوز به سیستم ثبت سفارش متصل نیست.');">
-<label>نام کاربری داخل بازی</label>
-<input type="text" placeholder="نام داخل SAMP" required>
-<label>انتخاب محصول</label>
-<select required>
-<option value="">محصول را انتخاب کن</option>
-<option>پول داخل بازی</option>
-<option>طلا</option>
-<option>ماشین</option>
-<option>VIP</option>
-<option>رنگ اختصاصی</option>
-<option>امکانات ویژه</option>
-</select>
-<label>توضیحات سفارش</label>
-<textarea rows="4" placeholder="توضیحات دلخواه"></textarea>
-<button type="submit">ثبت درخواست</button>
-</form>
-</section>
-
-<footer>© 2026 NOVA SAMP</footer>
-</body>
-</html>
-
-   
