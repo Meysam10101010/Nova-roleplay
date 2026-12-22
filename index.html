@@ -7,32 +7,26 @@
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-font-family:Tahoma;
-background:linear-gradient(135deg,#061629,#123d60,#061629);
+margin:0;font-family:Tahoma;
+background:linear-gradient(135deg,#061629,#123d60);
 color:white;text-align:center
 }
-header{
-padding:30px;
-background:#081d34;
-border-bottom:2px solid #8ce5ff
-}
-h1,h2,h3{color:#a7eaff}
+header{padding:30px;background:#081d34;border-bottom:2px solid #8ce5ff}
+h1,h2{color:#a7eaff}
 nav{padding:15px;background:#102b46}
 button{
-background:linear-gradient(120deg,#fff,#8ce5ff);
-color:#08243a;border:0;border-radius:9px;
-padding:12px;margin:5px;cursor:pointer;font-weight:bold
+background:#9beaff;color:#08243a;
+border:0;border-radius:9px;padding:12px;
+margin:5px;cursor:pointer;font-weight:bold
 }
 .container{max-width:1000px;margin:auto;padding:20px}
-.products{
+#products{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
 gap:15px
 }
 .card{
-background:#133652;
-border:1px solid #65cfff;
+background:#133652;border:1px solid #65cfff;
 border-radius:15px;padding:22px
 }
 .price{color:#8ffff0;font-weight:bold}
@@ -60,7 +54,7 @@ to{transform:translateY(105vh);opacity:0}
 
 <header>
 <h1>❄ NOVA SHOP ❄</h1>
-<p>فروشگاه رسمی سرور NOVA ROLEPLAY</p>
+<p>فروشگاه رسمی NOVA ROLEPLAY</p>
 </header>
 
 <nav>
@@ -72,21 +66,17 @@ to{transform:translateY(105vh);opacity:0}
 </nav>
 
 <main class="container">
-<h2>فروشگاه محصولات</h2>
-<div class="products" id="products"></div>
+<h2>محصولات فروشگاه</h2>
+<div id="products"></div>
 
 <section id="checkout" class="hidden">
 <h2>ثبت سفارش</h2>
-<div id="order"></div>
+<p id="order"></p>
 <input id="nickname" placeholder="نام کاربری بازی">
 <p id="sum"></p>
 <button onclick="pay()">ادامه سفارش</button>
 </section>
 </main>
-
-<footer style="padding:30px;color:#a7eaff">
-NOVA ROLEPLAY © 2026
-</footer>
 
 <script>
 const items=[
@@ -96,8 +86,7 @@ const items=[
 {name:"۲۰ میلیون پول بازی",category:"money",price:180000,icon:"💰"},
 {name:"گلد بازی",category:"gold",price:0,icon:"💎"},
 {name:"اسکین ویژه",category:"skin",price:180000,icon:"🎭"},
-{name:"VIP بلندمدت",category:"vip",price:80000,icon:"👑"},
-{name:"Premium Cash - ۱۰ میلیون",category:"vip",price:130000,icon:"⭐"}
+{name:"VIP بلندمدت",category:"vip",price:80000,icon:"👑"}
 ];
 
 let cart=null;
@@ -130,9 +119,9 @@ document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
 
 function pay(){
 const nick=document.getElementById("nickname").value.trim();
-if(!nick){alert("نام کاربری را وارد کنید");return;}
-if(!cart.price){alert("برای قیمت با مدیریت تماس بگیرید");return;}
-alert("سفارش آماده ثبت است. برای پرداخت واقعی باید درگاه بانکی متصل شود.");
+if(!nick){alert("نام کاربری بازی را وارد کن");return;}
+if(!cart.price){alert("قیمت این محصول را از مدیریت بپرس");return;}
+alert("سفارش شما آماده است. پرداخت واقعی هنوز به درگاه بانکی متصل نشده است.");
 }
 
 setInterval(()=>{
@@ -145,6 +134,7 @@ s.style.animationDuration=(4+Math.random()*5)+"s";
 document.body.appendChild(s);
 setTimeout(()=>s.remove(),9000);
 },180);
+
 show("all");
 </script>
 </body>
