@@ -3,44 +3,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nova Roleplay</title>
+<title>NOVA | فروشگاه رسمی</title>
+
 <style>
-body {
-  margin: 0;
-  background: #101322;
-  color: white;
-  font-family: Arial;
-  text-align: center;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:#090610;
+  color:white;
+  font-family:Tahoma,Arial,sans-serif;
 }
-header {
-  background: #191f38;
-  padding: 25px;
+
+header{
+  background:#160d24;
+  border-bottom:1px solid #922ce0;
+  padding:18px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
 }
-h1 {
-  color: #8b7cff;
-  font-size: 42px;
+
+.logo{
+  font-size:30px;
+  font-weight:bold;
+  color:#c77dff;
+  letter-spacing:2px;
 }
-main {
-  padding: 80px 20px;
+
+nav{display:flex;gap:10px;flex-wrap:wrap}
+
+button{
+  font-family:inherit;
+  cursor:pointer;
+  border:none;
+  border-radius:9px;
+  padding:12px 17px;
+  font-weight:bold;
+  transition:.2s;
 }
-button {
-  background: #7564ff;
-  color: white;
-  padding: 15px 35px;
-  border: none;
-  border-radius: 10px;
-  font-size: 18px;
+
+nav button,.category{
+  background:#281638;
+  color:white;
+}
+
+nav button:hover,.category:hover,.category.active{
+  background:#922ce0;
+}
+
+.hero{
+  text-align:center;
+  padding:75px 15px;
+  background:linear-gradient(135deg,#160d24,#40136b);
+}
+
+.hero h1{
+  font-size:42px;
+  color:#d9a4ff;
+  margin-bottom:15px;
+}
+
+.hero p{
+  color:#e5d5f3;
+  line-height:2;
+}
+
+main{
+  max-width:1150px;
+  margin:auto;
+  padding:35px 18px;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:25px;
+  color:#d9a4ff;
+  font-size:25px;
+}
+
+.categories{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:30px;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:#170f21;
+  border:1px solid #48235e;
+  border-radius:15px;
+  padding:23px 15px;
+  text-align:center;
+  transition:.25s;
+}
+
+.card:hover{
+  border-color:#bd65ff;
+  transform:translateY(-5px);
+  box-shadow:0 0 18px #922ce055;
+}
+
+.product-icon{
+  font-size:55px;
+  margin-bottom:15px;
+}
+
+.card h3{margin-bottom:15px;font-size:18px}
+
+.price{
+  color:#d18aff;
+  font-size:19px;
+  font-weight:bold;
+  margin:15px 0;
+}
+
+.view-button,.back-button{
+  background:#922ce0;
+  color:white;
+  width:100%;
+  margin-top:10px;
+}
+
+.view-button:hover,.back-button:hover{
+  background:#b65bfa;
+}
+
+.details{
+  max-width:650px;
+  margin:auto;
+  padding:30px;
+  background:#170f21;
+  border:1px solid #922ce0;
+  border-radius:16px;
+  text-align:center;
+}
+
+.details .product-icon{font-size:75px}
+
+.details h2{margin:15px 0}
+
+.details p{
+  color:#ddd;
+  line-height:2.2;
+  margin:15px 0;
+}
+
+.notice{
+  color:#b9a5c9;
+  font-size:13px;
+  margin-top:15px;
+  line-height:2;
+}
+
+footer{
+  text-align:center;
+  padding:28px 15px;
+  color:#aaa;
+  background:#120b1b;
+  border-top:1px solid #48235e;
+  margin-top:40px;
+}
+
+.hidden{display:none!important}
+
+@media(max-width:600px){
+  header{justify-content:center}
+  .hero h1{font-size:31px}
+  .details{padding:20px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<h2>NOVA ROLEPLAY</h2>
+  <div class="logo">NOVA</div>
+  <nav>
+    <button onclick="showHome()">خانه</button>
+    <button onclick="showProducts('all')">فروشگاه</button>
+  </nav>
 </header>
+
+<section class="hero" id="hero">
+  <h1>به فروشگاه NOVA خوش آمدید</h1>
+  <p>فروش محصولات اختصاصی سرور SAMP</p>
+  <p>محصول مورد نظرت رو انتخاب کن!</p>
+</section>
+
 <main>
-<h1>به Nova Roleplay خوش آمدید</h1>
-<p>دنیای جدید ماجراجویی از اینجا شروع می‌شود!</p>
-<button>ورود به سایت</button>
+
+<section id="store">
+  <h2 class="section-title">فروشگاه محصولات</h2>
+
+  <div class="categories">
+    <button class="category active"
+      onclick="showProducts('all',this)">همه محصولات</button>
+
+    <button class="category"
+      onclick="showProducts('money',this)">پول بازی</button>
+
+    <button class="category"
+      onclick="showProducts('vip',this)">VIP</button>
+
+    <button class="category"
+      onclick="showProducts('color',this)">رنگ اختصاصی</button>
+
+    <button class="category"
+      onclick="showProducts('skin',this)">اسکین‌ها</button>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section id="details" class="hidden"></section>
+
 </main>
-</body>
-</html>
+
+<footer>
+  <p>© NOVA SERVER</p>
+  <p class="notice">تمام حقوق متعلق به سرور NOVA است.</p>
+</footer>
+
+<script>
+
+const items = [
+
+  // پول بازی
