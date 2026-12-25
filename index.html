@@ -3,139 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVA SHOP</title>
+<title>NOVA SAMP | Official Store</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
 *{box-sizing:border-box}
-body{
-margin:0;font-family:Tahoma;
-background:linear-gradient(135deg,#061629,#123d60);
-color:white;text-align:center
-}
-header{padding:30px;background:#081d34;border-bottom:2px solid #8ce5ff}
-h1,h2{color:#a7eaff}
-nav{padding:15px;background:#102b46}
-button{
-background:#9beaff;color:#08243a;
-border:0;border-radius:9px;padding:12px;
-margin:5px;cursor:pointer;font-weight:bold
-}
-.container{max-width:1000px;margin:auto;padding:20px}
-#products{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:15px
-}
-.card{
-background:#133652;border:1px solid #65cfff;
-border-radius:15px;padding:22px
-}
-.price{color:#8ffff0;font-weight:bold}
-#checkout{
-background:#102d49;border:1px solid #8ce5ff;
-border-radius:15px;padding:20px;margin-top:30px
-}
-input{
-width:100%;padding:13px;margin:12px 0;
-background:#071b30;color:white;
-border:1px solid #8ce5ff;border-radius:8px
-}
-.hidden{display:none}
-.snow{
-position:fixed;top:-15px;color:white;
-pointer-events:none;z-index:10;
-animation:fall linear forwards
-}
-@keyframes fall{
-to{transform:translateY(105vh);opacity:0}
-}
+body{margin:0;background:#050d19;color:white;font-family:Vazirmatn,sans-serif}
+header{text-align:center;padding:45px 10px;background:linear-gradient(130deg,#061629,#07528b);box-shadow:0 0 30px #009dff55}
+.logo{font-size:52px;font-weight:900;color:#9be7ff;text-shadow:0 0 25px #00aaff}
+header p{color:#c6eaff}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:15px;background:#081727;position:sticky;top:0;z-index:5}
+nav a{color:white;text-decoration:none;border:1px solid #168bd0;padding:9px 17px;border-radius:20px}
+nav a:hover{background:#087bc2}
+.container{width:92%;max-width:1100px;margin:35px auto}
+.hero,.cart{background:linear-gradient(140deg,#102b47,#071321);border:1px solid #168bd0;border-radius:20px;padding:28px;text-align:center}
+h2{text-align:center;color:#8ee0ff;margin:45px 0 25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:#0d2034;border:1px solid #176a9f;padding:22px;border-radius:18px;text-align:center;transition:.3s}
+.card:hover{transform:translateY(-7px);box-shadow:0 0 25px #009dff55}
+.emoji{font-size:55px}
+.price{font-size:22px;color:#72d7ff;font-weight:bold;margin:15px}
+button{background:linear-gradient(90deg,#087bc2,#32bdff);border:0;padding:12px 20px;border-radius:10px;color:white;font-family:inherit;font-weight:bold;cursor:pointer}
+input{width:100%;padding:14px;margin:8px 0;background:#071321;color:white;border:1px solid #168bd0;border-radius:9px;font-family:inherit}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #25435d;gap:10px}
+.total{font-size:24px;color:#72d7ff;margin:20px}
+.snow{position:fixed;top:-20px;color:#b9eaff;animation:fall linear infinite;pointer-events:none;z-index:10}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+footer{text-align:center;padding:30px;background:#06101d;color:#8bb9d8;margin-top:60px}
 </style>
 </head>
 <body>
-
 <header>
-<h1>❄ NOVA SHOP ❄</h1>
-<p>فروشگاه رسمی NOVA ROLEPLAY</p>
+<div class="logo">❄ NOVA SAMP ❄</div>
+<p>THE NEXT GENERATION OF ROLEPLAY</p>
+<p>فروشگاه رسمی سرور نوا</p>
 </header>
-
 <nav>
-<button onclick="show('all')">همه</button>
-<button onclick="show('money')">💰 پول بازی</button>
-<button onclick="show('gold')">💎 گلد</button>
-<button onclick="show('skin')">🎭 اسکین</button>
-<button onclick="show('vip')">👑 VIP</button>
+<a href="#home">خانه</a>
+<a href="#shop">فروشگاه</a>
+<a href="#skins">اسکین‌ها</a>
+<a href="#cart">سبد خرید</a>
 </nav>
-
-<main class="container">
-<h2>محصولات فروشگاه</h2>
-<div id="products"></div>
-
-<section id="checkout" class="hidden">
-<h2>ثبت سفارش</h2>
-<p id="order"></p>
-<input id="nickname" placeholder="نام کاربری بازی">
-<p id="sum"></p>
-<button onclick="pay()">ادامه سفارش</button>
+<div class="container">
+<section class="hero" id="home">
+<h1 style="color:#8ee0ff">به NOVA SAMP خوش آمدید</h1>
+<p>بهترین تجربه رول پلی را تجربه کن!</p>
+<p>وضعیت سرور: <span style="color:#ffcc66">در انتظار راه‌اندازی</span></p>
+<p>بازیکنان آنلاین: --</p>
+<p>Ping: --</p>
 </section>
-</main>
-
+<h2 id="shop">💎 فروشگاه NOVA</h2>
+<div class="grid" id="products"></div>
+<h2 id="skins">🎭 اسکین‌های بازی</h2>
+<div class="grid" id="skinProducts"></div>
+<h2 id="cart">🛒 سبد خرید</h2>
+<div class="cart">
+<div id="cartItems">سبد خرید خالی است.</div>
+<div class="total">مجموع: <span id="total">۰</span> تومان</div>
+<input id="player" placeholder="نام داخل بازی">
+<input id="email" type="email" placeholder="ایمیل">
+<button onclick="checkout()">ثبت سفارش</button>
+<p id="message"></p>
+</div>
+</div>
+<footer>© 2026 NOVA SAMP | ALL RIGHTS RESERVED</footer>
 <script>
-const items=[
-{name:"۱ میلیون پول بازی",category:"money",price:20000,icon:"💰"},
-{name:"۵ میلیون پول بازی",category:"money",price:80000,icon:"💰"},
-{name:"۱۰ میلیون پول بازی",category:"money",price:130000,icon:"💰"},
-{name:"۲۰ میلیون پول بازی",category:"money",price:180000,icon:"💰"},
-{name:"گلد بازی",category:"gold",price:0,icon:"💎"},
-{name:"اسکین ویژه",category:"skin",price:180000,icon:"🎭"},
-{name:"VIP بلندمدت",category:"vip",price:80000,icon:"👑"}
-];
-
-let cart=null;
-
-function show(category){
-const box=document.getElementById("products");
-box.innerHTML="";
-items.filter(p=>category==="all"||p.category===category)
-.forEach(p=>{
-const i=items.indexOf(p);
-box.innerHTML+=
-<div class="card">
-<div style="font-size:35px">${p.icon}</div>
-<h3>${p.name}</h3>
-<p class="price">${p.price?p.price.toLocaleString("fa-IR")+" تومان":"قیمت با مدیریت"}</p>
-<button onclick="choose(${i})">خرید محصول</button>
-</div>;
-});
-document.getElementById("checkout").classList.add("hidden");
-}
-
-function choose(i){
-cart=items[i];
-document.getElementById("checkout").classList.remove("hidden");
-document.getElementById("order").innerText="محصول: "+cart.name;
-document.getElementById("sum").innerText=
-cart.price?"مبلغ: "+cart.price.toLocaleString("fa-IR")+" تومان":"قیمت با مدیریت";
-document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
-}
-
-function pay(){
-const nick=document.getElementById("nickname").value.trim();
-if(!nick){alert("نام کاربری بازی را وارد کن");return;}
-if(!cart.price){alert("قیمت این محصول را از مدیریت بپرس");return;}
-alert("سفارش شما آماده است. پرداخت واقعی هنوز به درگاه بانکی متصل نشده است.");
-}
-
-setInterval(()=>{
-const s=document.createElement("span");
-s.className="snow";
-s.textContent="❄";
-s.style.left=Math.random()*100+"vw";
-s.style.fontSize=(10+Math.random()*18)+"px";
-s.style.animationDuration=(4+Math.random()*5)+"s";
+for(let i=0;i<35;i++){
+let s=document.createElement('div');
+s.className='snow';s.innerText='❄';
+s.style.left=Math.random()*100+'%';
+s.style.animationDuration=5+Math.random()*9+'s';
+s.style.animationDelay=Math.random()*8+'s';
 document.body.appendChild(s);
-setTimeout(()=>s.remove(),9000);
-},180);
-
-show("all");
-</script>
-</body>
-</html>
+}
+const products=[
+['100 گلد',50,'💎'],['200 گلد',100,'💎'],
+['500 گلد',250,'💎'],['1000 گلد',500,'💎'],
+['ماشین VIP',300,'🚘'],
+['1 میلیون پول',50,'💵'],
+['5 میلیون پول',100,'💵'],
+['10 میلیون پول',170,'💵'],
