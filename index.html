@@ -1,84 +1,55 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVA SAMP | Official Store</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
-*{box-sizing:border-box}
-body{margin:0;background:#050d19;color:white;font-family:Vazirmatn,sans-serif}
-header{text-align:center;padding:45px 10px;background:linear-gradient(130deg,#061629,#07528b);box-shadow:0 0 30px #009dff55}
-.logo{font-size:52px;font-weight:900;color:#9be7ff;text-shadow:0 0 25px #00aaff}
-header p{color:#c6eaff}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:15px;background:#081727;position:sticky;top:0;z-index:5}
-nav a{color:white;text-decoration:none;border:1px solid #168bd0;padding:9px 17px;border-radius:20px}
-nav a:hover{background:#087bc2}
-.container{width:92%;max-width:1100px;margin:35px auto}
-.hero,.cart{background:linear-gradient(140deg,#102b47,#071321);border:1px solid #168bd0;border-radius:20px;padding:28px;text-align:center}
-h2{text-align:center;color:#8ee0ff;margin:45px 0 25px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.card{background:#0d2034;border:1px solid #176a9f;padding:22px;border-radius:18px;text-align:center;transition:.3s}
-.card:hover{transform:translateY(-7px);box-shadow:0 0 25px #009dff55}
-.emoji{font-size:55px}
-.price{font-size:22px;color:#72d7ff;font-weight:bold;margin:15px}
-button{background:linear-gradient(90deg,#087bc2,#32bdff);border:0;padding:12px 20px;border-radius:10px;color:white;font-family:inherit;font-weight:bold;cursor:pointer}
-input{width:100%;padding:14px;margin:8px 0;background:#071321;color:white;border:1px solid #168bd0;border-radius:9px;font-family:inherit}
-.cart-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #25435d;gap:10px}
-.total{font-size:24px;color:#72d7ff;margin:20px}
-.snow{position:fixed;top:-20px;color:#b9eaff;animation:fall linear infinite;pointer-events:none;z-index:10}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-footer{text-align:center;padding:30px;background:#06101d;color:#8bb9d8;margin-top:60px}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">❄ NOVA SAMP ❄</div>
-<p>THE NEXT GENERATION OF ROLEPLAY</p>
-<p>فروشگاه رسمی سرور نوا</p>
-</header>
-<nav>
-<a href="#home">خانه</a>
-<a href="#shop">فروشگاه</a>
-<a href="#skins">اسکین‌ها</a>
-<a href="#cart">سبد خرید</a>
-</nav>
-<div class="container">
-<section class="hero" id="home">
-<h1 style="color:#8ee0ff">به NOVA SAMP خوش آمدید</h1>
-<p>بهترین تجربه رول پلی را تجربه کن!</p>
-<p>وضعیت سرور: <span style="color:#ffcc66">در انتظار راه‌اندازی</span></p>
-<p>بازیکنان آنلاین: --</p>
-<p>Ping: --</p>
-</section>
-<h2 id="shop">💎 فروشگاه NOVA</h2>
-<div class="grid" id="products"></div>
-<h2 id="skins">🎭 اسکین‌های بازی</h2>
-<div class="grid" id="skinProducts"></div>
-<h2 id="cart">🛒 سبد خرید</h2>
-<div class="cart">
-<div id="cartItems">سبد خرید خالی است.</div>
-<div class="total">مجموع: <span id="total">۰</span> تومان</div>
-<input id="player" placeholder="نام داخل بازی">
-<input id="email" type="email" placeholder="ایمیل">
-<button onclick="checkout()">ثبت سفارش</button>
-<p id="message"></p>
-</div>
-</div>
-<footer>© 2026 NOVA SAMP | ALL RIGHTS RESERVED</footer>
-<script>
-for(let i=0;i<35;i++){
-let s=document.createElement('div');
-s.className='snow';s.innerText='❄';
-s.style.left=Math.random()*100+'%';
-s.style.animationDuration=5+Math.random()*9+'s';
-s.style.animationDelay=Math.random()*8+'s';
-document.body.appendChild(s);
+"DOJ: صدور حکم بدون بررسی پرونده ممنوع است.",
+"DOJ: دادگاه باید فرصت دفاع به طرفین بدهد.",
+"DOJ: جعل حکم قضایی ممنوع است.",
+"SAN NEWS: انتشار خبر جعلی ممنوع است.",
+"SAN NEWS: مصاحبه باید با رضایت طرفین باشد.",
+"SAN NEWS: انتشار اطلاعات محرمانه ممنوع است.",
+"TAXI: دریافت هزینه باید مطابق تعرفه سرور باشد.",
+"TAXI: رها کردن عمدی مسافر ممنوع است.",
+"MECHANIC: دریافت پول بدون ارائه خدمات ممنوع است.",
+"MECHANIC: دستکاری خودرو بدون اجازه مالک ممنوع است.",
+"ALL LEADERS: مسئولیت عملکرد اعضای سازمان با لیدر است.",
+"ALL LEADERS: فروش رنک ممنوع است.",
+"ALL LEADERS: اخراج باید دلیل منطقی داشته باشد.",
+"ALL FACTIONS: استفاده از مقام برای منافع شخصی ممنوع است.",
+"ALL FACTIONS: رعایت سلسله‌مراتب سازمانی الزامی است."
+]}
+};
+
+function showRules(type,btn){
+document.querySelectorAll("#ruleTabs button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+let data=rules[type];
+document.getElementById("ruleContent").innerHTML=
+"<h3>"+data.title+"</h3>"+data.items.map((x,i)=><div class="rule">${i+1}. ${x}</div>).join("");
 }
-const products=[
-['100 گلد',50,'💎'],['200 گلد',100,'💎'],
-['500 گلد',250,'💎'],['1000 گلد',500,'💎'],
-['ماشین VIP',300,'🚘'],
-['1 میلیون پول',50,'💵'],
-['5 میلیون پول',100,'💵'],
-['10 میلیون پول',170,'💵'],
+
+// SETTINGS
+const snowSetting=document.getElementById("snowSetting");
+const glowSetting=document.getElementById("glowSetting");
+const themeSetting=document.getElementById("themeSetting");
+const snowAmount=document.getElementById("snowAmount");
+function applySettings(){
+document.querySelectorAll(".snow").forEach((s,i)=>{
+s.style.display=snowSetting.checked&&i<Number(snowAmount.value)?"block":"none";
+});
+document.body.style.filter=glowSetting.checked?"none":"none";
+let colors={blue:["#020b19","#087ecb"],purple:["#140720","#8b35d1"],red:["#20060b","#d12b45"],green:["#041b12","#13a66b"]};
+let c=colors[themeSetting.value]||colors.blue;
+document.body.style.backgroundImage=radial-gradient(circle at 20% 20%,${c[1]}66,transparent 40%),linear-gradient(135deg,${c[0]},#061b35);
+document.querySelectorAll(".card,.panel").forEach(el=>el.style.boxShadow=glowSetting.checked?"0 0 18px #009dff33":"none");
+}
+[snowSetting,glowSetting,themeSetting,snowAmount].forEach(el=>el.addEventListener("input",applySettings));
+function resetSettings(){
+snowSetting.checked=true;glowSetting.checked=true;
+themeSetting.value="blue";snowAmount.value=100;applySettings();
+}
+
+// START
+showShop("all",document.querySelector("#shopTabs button"));
+renderSkins();
+showRules("general",document.querySelector("#ruleTabs button"));
+applySettings();
+</script>
+</body>
+</html>
